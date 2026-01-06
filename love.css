@@ -1,0 +1,218 @@
+/* Envelope container */
+#envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  margin-left: auto;
+  margin-right: auto;
+  top: 150px;
+  background-color: #d9534f;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  perspective: 800px; /* FIX: needed for rotateX */
+}
+
+/* Front triangles */
+.front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+/* Top flap */
+.flap {
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 82px solid transparent;
+  border-top: 98px solid #d9534f;
+  transform-origin: top;
+  pointer-events: none;
+  backface-visibility: hidden; /* FIX */
+}
+
+/* Pocket */
+.pocket {
+  border-left: 140px solid #f5a3a2;
+  border-right: 140px solid #f5a3a2;
+  border-bottom: 90px solid #ff6f61;
+  border-top: 90px solid transparent;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* Letter */
+.letter {
+  position: relative;
+  background-color: #fff;
+  width: 90%;
+  margin: auto;
+  height: 90%;
+  top: 5%;
+  border-radius: 6px;
+  box-shadow: 0 2px 26px rgba(0, 0, 0, 0.12);
+  font-family: "Dancing Script", cursive;
+  z-index: 1;
+}
+
+/* Text lines */
+.words {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  background-color: #ffe6e6;
+}
+
+.words.line1 {
+  top: 10%;
+  width: 20%;
+  height: 7%;
+  font-size: 0.7rem; /* FIX: duplicate removed */
+}
+
+.words.line2 {
+  top: 30%;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.words.line3 {
+  top: 50%;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.words.line4 {
+  top: 70%;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* Open / Close states */
+.open .flap {
+  transform: rotateX(180deg);
+  transition: transform 0.4s ease;
+  z-index: 1;
+}
+
+.close .flap {
+  transform: rotateX(0deg);
+  transition: transform 0.4s ease;
+  z-index: 5;
+}
+
+.open .letter {
+  transform: translateY(-100px);
+  transition: transform 0.4s ease;
+  z-index: 2;
+}
+
+.close .letter {
+  transform: translateY(0);
+  transition: transform 0.4s ease;
+}
+
+/* Hearts */
+.hearts {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.heart:before,
+.heart:after {
+  position: absolute;
+  content: "";
+  width: 50px;
+  height: 80px;
+  background: #e60073;
+  border-radius: 50px 50px 0 0;
+}
+
+.heart:before {
+  left: 50px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart:after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* Hide hearts when closed */
+.close .heart {
+  opacity: 0;
+  animation: none;
+}
+
+/* Animations */
+.a1 {
+  left: 20%;
+  transform: scale(0.6);
+  animation: slideUp 4s linear forwards, sideSway 2s ease-in-out 4 alternate;
+}
+
+.a2 {
+  left: 55%;
+  transform: scale(1);
+  animation: slideUp 5s linear forwards, sideSway 4s ease-in-out 2 alternate;
+}
+
+.a3 {
+  left: 10%;
+  transform: scale(0.8);
+  animation: slideUp 7s linear forwards, sideSway 2s ease-in-out 6 alternate;
+}
+
+@keyframes slideUp {
+  from { top: 0; }
+  to { top: -600px; }
+}
+
+@keyframes sideSway {
+  from { margin-left: 0; }
+  to { margin-left: 50px; }
+}
+
+/* Page */
+body {
+  background-color: #f0e6f6;
+}
+
+/* FIX: typo */
+.envelope-wrapper {
+  height: 380px;
+}
+
+/* Reset button */
+.reset {
+  text-align: center;
+}
+
+.reset button {
+  font-weight: 800;
+  background-color: transparent;
+  border: solid 2px #d9534f;
+  border-radius: 4px;
+  color: #d9534f;
+  font-size: 14px;
+  text-transform: uppercase;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.reset button:hover {
+  background-color: #d9534f;
+  color: #fff;
+}
